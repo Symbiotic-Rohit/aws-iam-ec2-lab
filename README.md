@@ -2,7 +2,7 @@
 
 ![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20IAM-orange)
 ![License](https://img.shields.io/badge/license-MIT-blue)
-![CI](https://github.com/<your-username>/aws-iam-ec2-lab/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/Symbiotic-Rohit/aws-iam-ec2-lab/actions/workflows/ci.yml/badge.svg)
 
 A hands-on beginner project that covers AWS identity and access management, basic cloud security, and deploying a website on an Amazon EC2 instance.
 
