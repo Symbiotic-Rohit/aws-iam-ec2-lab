@@ -2,3 +2,4 @@
 *.ppk
 .env
 .DS_Store
+.lab-state

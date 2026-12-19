@@ -1,63 +1,72 @@
 # AWS IAM + EC2 Web Server Lab
 
-Beginner lab covering IAM, least privilege, launching EC2, security groups, and deploying a static site with Apache.
+![AWS](https://img.shields.io/badge/AWS-EC2%20%7C%20IAM-orange)
+![License](https://img.shields.io/badge/license-MIT-blue)
+![CI](https://github.com/<your-username>/aws-iam-ec2-lab/actions/workflows/ci.yml/badge.svg)
+
+A hands-on beginner project that covers AWS identity and access management, basic cloud security, and deploying a website on an Amazon EC2 instance.
 
 ## Objectives
+
 1. Learn IAM users, groups, roles, policies, and permissions
 2. Understand basic AWS security and the principle of least privilege
 3. Launch and configure an Amazon EC2 instance
 4. Configure a Security Group and connect to EC2
 5. Install a web server and deploy a basic HTML website
 
+## Architecture
+
+```mermaid
+flowchart LR
+    Admin[IAM User in Developers group] -->|Console / CLI| AWS[(AWS Account)]
+    Visitor[Browser] -->|HTTP :80| SG{Security Group}
+    You[Your IP] -->|SSH :22| SG
+    SG --> EC2[EC2 t2.micro<br/>Amazon Linux 2023<br/>Apache httpd]
+    EC2 -.assumes.-> Role[IAM Role<br/>least privilege]
+```
+
 ## Repo layout
+
 ```
-website/index.html                          Sample site
-scripts/setup-webserver.sh                  Installs and starts Apache
-scripts/deploy.sh                           Copies index.html to the instance
-iam-policies/s3-read-only.json              Example read-only policy
-iam-policies/ec2-start-stop-least-privilege.json   Tag-scoped least-privilege policy
-iam-policies/ec2-trust-policy.json          Trust policy so EC2 can assume a role
+.
+├── docs/                      Step-by-step guides
+│   ├── 01-iam.md
+│   ├── 02-least-privilege.md
+│   ├── 03-launch-ec2.md
+│   ├── 04-security-group-ssh.md
+│   ├── 05-deploy-website.md
+│   └── cleanup.md
+├── iam-policies/              Example IAM policy documents
+├── scripts/
+│   ├── setup-webserver.sh     Install and start Apache (run on EC2 / User data)
+│   ├── deploy.sh              Push website/ to the instance over SSH
+│   ├── launch-ec2-cli.sh      Launch everything with the AWS CLI
+│   └── cleanup-cli.sh         Delete what the CLI script created
+├── website/                   Static site served by Apache
+└── .github/workflows/ci.yml   Validates JSON, shell, and HTML
 ```
 
-## 1. IAM
-- **User**: identity for a person/app. **Group**: users sharing permissions. **Role**: temporary, assumable identity. **Policy**: JSON permissions document.
-- Console: IAM → User groups → create `Developers` → attach policy → Users → create user → add to group.
-- Log in as that user and confirm actions outside the policy are denied.
+## Quick start (console)
 
-## 2. Least privilege
-- Grant only what's needed; deny is the default and explicit Deny wins.
-- No root for daily work; enable MFA on root.
-- Prefer roles over long-lived access keys; manage permissions via groups.
+Follow the guides in order: [IAM](docs/01-iam.md) → [Least privilege](docs/02-least-privilege.md) → [Launch EC2](docs/03-launch-ec2.md) → [Security group and SSH](docs/04-security-group-ssh.md) → [Deploy website](docs/05-deploy-website.md).
 
-## 3. Launch EC2
-- AMI: Amazon Linux 2023 | Type: t2.micro / t3.micro | Create and save a key pair (`.pem`).
+## Quick start (AWS CLI)
 
-## 4. Security Group and SSH
-| Type | Port | Source |
-|------|------|--------|
-| SSH  | 22   | My IP  |
-| HTTP | 80   | 0.0.0.0/0 |
+Prerequisites: AWS CLI v2 configured (`aws configure`) with a user that may create EC2 resources.
 
 ```bash
-chmod 400 mykey.pem
-ssh -i mykey.pem ec2-user@<public-ip>
+./scripts/launch-ec2-cli.sh        # creates key pair, security group, instance
+./scripts/deploy.sh lab-key.pem <public-ip>
+./scripts/cleanup-cli.sh           # when finished
 ```
 
-## 5. Deploy the site
-On the instance:
-```bash
-sudo bash setup-webserver.sh
-```
-Or from your machine:
-```bash
-./scripts/deploy.sh mykey.pem <public-ip>
-```
-Open `http://<public-ip>`.
+## Security notes
 
-## Troubleshooting
-- Page won't load: port 80 open? Using `http://` not `https://`?
-- SSH key rejected: `chmod 400 key.pem`.
-- SSH timeout: your IP changed; update the SSH rule.
+- Never commit `.pem` or `.ppk` keys (blocked by `.gitignore`).
+- Restrict SSH to your IP, never `0.0.0.0/0`.
+- Don't use the root account for daily work; enable MFA.
+- Free tier is limited. Terminate resources when done.
 
-## Clean up
-Terminate the instance when done to avoid charges.
+## License
+
+MIT, see [LICENSE](LICENSE).
