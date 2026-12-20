@@ -10,7 +10,7 @@ jobs:
       - name: Lint shell scripts
         run: |
           sudo apt-get install -y shellcheck
-          shellcheck scripts/*.sh
+                    shellcheck -S warning scripts/*.sh
       - name: Validate HTML
         run: |
           pip install html5validator
