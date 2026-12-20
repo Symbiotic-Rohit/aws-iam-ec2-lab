@@ -67,6 +67,11 @@ Prerequisites: AWS CLI v2 configured (`aws configure`) with a user that may crea
 - Don't use the root account for daily work; enable MFA.
 - Free tier is limited. Terminate resources when done.
 
+## Author
+
+Created by **Rohit Kumar**
+GitHub: [@Symbiotic-Rohit](https://github.com/Symbiotic-Rohit)
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
