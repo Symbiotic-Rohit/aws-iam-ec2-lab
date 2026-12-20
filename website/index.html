@@ -3,18 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My EC2 Web Server</title>
+  <meta name="author" content="Rohit Kumar">
+  <title>AWS IAM + EC2 Lab | Rohit Kumar</title>
   <style>
     body { font-family: system-ui, sans-serif; background: #0f172a; color: #e2e8f0;
-           display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-    .card { text-align: center; padding: 2rem 3rem; background: #1e293b; border-radius: 12px; }
+           display: flex; align-items: center; justify-content: center;
+           min-height: 100vh; margin: 0; padding: 1rem; box-sizing: border-box; }
+    .card { text-align: center; padding: 2rem 3rem; background: #1e293b;
+            border-radius: 12px; max-width: 520px; }
     h1 { color: #38bdf8; margin-top: 0; }
+    .by { margin-top: 1.5rem; font-size: 1.1rem; }
+    .by strong { color: #f8fafc; }
+    a { color: #38bdf8; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer { margin-top: 1.5rem; font-size: 0.85rem; color: #94a3b8; }
   </style>
 </head>
 <body>
   <div class="card">
     <h1>Hello from my EC2 server!</h1>
-    <p>Deployed with Apache on Amazon Linux 2023.</p>
+    <p>AWS IAM and EC2 lab project, hosted on GitHub Pages.</p>
+    <p class="by">Created by <strong>Rohit Kumar</strong></p>
+    <p><a href="https://github.com/Symbiotic-Rohit/aws-iam-ec2-lab">View source on GitHub</a></p>
+    <footer>&copy; 2026 Rohit Kumar</footer>
   </div>
 </body>
-</html>
+</html>  
